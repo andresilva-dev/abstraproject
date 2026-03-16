@@ -1,0 +1,36 @@
+@Product.Host_HostAddress = http://localhost:5266
+@token = {{register.response.body.$.token}}
+
+### Register
+POST {{Product.Host_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "123456"
+}
+
+### Login
+POST {{Product.Host_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "demo",
+  "password": "123456"
+}
+
+### Create product
+POST {{Product.Host_HostAddress}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Notebook",
+  "price": 4999.99
+}
+
+### List products
+GET {{Product.Host_HostAddress}}/api/products
+Authorization: Bearer {{token}}
+Accept: application/json
+
