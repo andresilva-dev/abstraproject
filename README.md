@@ -1,4 +1,4 @@
-# tallertechnologies
+# AbstraProject
 
 Simple REST API for product management with JWT authentication, SQLite persistence, migrations, tests, and layered organization following the `IDesign` style:
 
